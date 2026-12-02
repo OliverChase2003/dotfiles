@@ -1,4 +1,18 @@
 {
+	"permissionReviewLog": true,
+	"debugLog": true,
+	"commandEffects": {
+		"git": {
+			"unlessOption": ["--output"],
+			"subcommands": {
+				"status": "read",
+				"log": "read",
+				"show": "read",
+				"diff": "read"
+			}
+		}
+
+	},
 	"permission": {
 		"*": "allow",
 		"external_directory_read": {
@@ -6,7 +20,18 @@
 		},
 		"external_directory_write": {
 			"*": "ask",
-			"/tmp": "allow"
+			"/tmp/*": "allow"
+		},
+		"path": {
+			"*": "allow",
+
+			"*.lock": "deny",
+			"*.env": "deny",
+			"*.env.*": "deny",
+			"~/.ssh/*": "deny",
+			"**/.git-credentials": "deny",
+
+			"/tmp/*": "allow"
 		},
 		"read": "allow",
 		"grep": "allow",
@@ -17,17 +42,6 @@
 			"*.lock": "deny"
 		},
 		"delete": "ask",
-		"bash": "allow",
-		"path": {
-			"*": "allow",
-			"*.env": "deny",
-			"*.env.*": "deny",
-			"*.env.example": "allow",
-			"/tmp": "allow",
-			"~/.ssh/*": "deny",
-			"**/.git-credentials": "deny",
-			"**/.npmrc": "deny",
-			"~/.dotfiles/": "ask"
-		}
+		"bash": "allow"
 	}
 }
