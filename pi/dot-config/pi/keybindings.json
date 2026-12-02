@@ -73,7 +73,7 @@
 	"tui.editor.historyPrevious": [],
 	"tui.editor.historyNext": [],
 
-	"tui.input.submit": ["shift+enter"],
+	"tui.input.submit": ["shift+enter", "ctrl+enter"],
 	"tui.input.newLine": ["enter"],
 	"tui.input.tab": ["tab"],
 	"tui.input.copy": [],

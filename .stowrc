@@ -1,5 +1,5 @@
 --dotfiles
---no-folding
 --target=~
 --restow
 --ignore=^[.]config/pi/settings-shared[.]json$
+--ignore=^[.]config/pi/npm(/|$)
