@@ -11,11 +11,16 @@
   "enableSkillCommands": false,
   "hideThinkingBlock": true,
   "defaultProvider": "openai",
-  "defaultModel": "gpt-6.2-sol",
-  "defaultThinkingLevel": "xhigh",
+  "defaultModel": "gpt-6.1-sol",
+  "defaultThinkingLevel": "high",
+  "modelThinkingLevels": {
+    "openai/gpt-6.2-astra": "xhigh",
+    "openai/gpt-6.1-sol": "xhigh",
+    "deepseek/deepseek-flash": "high"
+  },
   "enabledModels": [
-    "openai/gpt*sol",
-    "openai/gpt*astra",
+    "openai/gpt-6.1-sol",
+    "openai/gpt-6.2-astra",
     "deepseek/deepseek-flash"
   ]
 }

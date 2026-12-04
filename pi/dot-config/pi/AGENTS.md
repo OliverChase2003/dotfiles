@@ -64,17 +64,23 @@
 
 ### 路由表
 
+**模型/思考组合梯队**: 
+1. T0: `openai/gpt-6.1-astra + xhigh` `gemini`
+2. T1: `openai/gpt-6.1-sol + xhigh`
+3. T2
+
+
 | 条件 | subagent | 模型 | 思考 |
 |---|---|---|---|
 | 读多份文件、捋接口关系、确认改动的影响范围 | `explorer` | `deepseek/deepseek-flash` | `high` |
-| 代码架构、公共接口、文档提纲、多文件改动 | `planner` | `openai/gpt-6.2-sol` | `xhigh` |
+| 代码架构、公共接口、文档提纲、多文件改动 | `planner` | `openai/gpt-6.1-sol` | `xhigh` |
 | 外部信息，如: 版本、库用法、报错含义 | `researcher` | `deepseek/deepseek-flash` | `high` |
-| 对已有方案编写代码、编写测试用例 | `implementer` | `openai/gpt-6.2-sol` | `xhigh` |
-| 出现 bug，需要调试查找原因 | `debugger` | `openai/gpt-6.2-sol` | `xhigh` |
+| 对已有方案编写代码、编写测试用例 | `implementer` | `openai/gpt-6.1-sol` | `xhigh` |
+| 出现 bug，需要调试查找原因 | `debugger` | `openai/gpt-6.1-sol` | `xhigh` |
 | 代码更改后的测试 | `tester` | `deepseek/deepseek-flash` | `high` |
-| 提交前的代码审计 | `reviewer` | `openai/gpt-6.2-sol` | `xhigh` |
-| 编写或更新文档 | `writer` | `openai/gpt-6.2-sol` | `xhigh` |
-| 以上都不适用 | `general-purpose` | `openai/gpt-6.2-sol` | `xhigh` |
+| 提交前的代码审计 | `reviewer` | `openai/gpt-6.1-sol` | `xhigh` |
+| 编写或更新文档 | `writer` | `openai/gpt-6.1-sol` | `xhigh` |
+| 以上都不适用 | `general-purpose` | `openai/gpt-6.1-sol` | `xhigh` |
 
 
 > **模型**和**思考等级**由主代理在每次派出时按上表选择，并通过 `subagent` 的 `model` 参数显式传入，
@@ -134,7 +140,7 @@ flowchart LR
     T -->|测试失败| C
 ```
 
-对于少数复杂场景（涉及模块级别的改动）:
+对于少数复杂场景（如涉及模块级别的改动）:
 ```mermaid
 flowchart LR
     E[explorer]
@@ -160,7 +166,6 @@ flowchart LR
 ### PROMPT 规范
 
 **子代理看不到你的对话。** 每个 prompt 必须包含: 
-
 1. 本轮目标
 2. 本轮子代理输入（从上轮/上游子代理输出整合）
 3. 本轮子代理输出要求（根据下轮子代理的需求整合）
