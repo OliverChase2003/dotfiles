@@ -2,9 +2,7 @@ local render_makrdown_status = true
 
 local render_markdown_opt = {
 	file_types = { 'markdown', 'vimwiki', 'norg', 'typst' },
-	-- 不在光标行隐藏已渲染内容（图标/边框/竖线等），光标行也保持预览
 	-- anti_conceal = { enabled = false },
-	-- 渲染时让光标行也参与 conceal（默认 rendered = ''，即光标行显示原始语法）
 	win_options = {
 		concealcursor = { rendered = 'n' },
 	},
@@ -74,6 +72,10 @@ local imagenvim_opt = {
 			only_render_image_at_cursor_mode = "inline", -- "popup" or "inline"
 			floating_windows = false, -- if true, images will be rendered in floating markdown windows
 			filetypes = { "markdown", "vimwiki" }, -- markdown extensions (ie. quarto) can go here
+			resolve_image_path = function(document_path, image_path, fallback)
+				image_path = image_path:match("^<(.*)>$") or image_path
+				return fallback(document_path, image_path)
+			end,
 		},
 		neorg = {
 			enabled = true,
@@ -147,4 +149,3 @@ else
 	lazy_setup_render_markdown()
 end
 
--- keymaps
