@@ -73,7 +73,7 @@
 | 条件 | subagent | 模型 | 思考 |
 |---|---|---|---|
 | 读多份文件、捋接口关系、确认改动的影响范围 | `explorer` | `deepseek/deepseek-flash` | `high` |
-| 代码架构、公共接口、文档提纲、多文件改动 | `planner` | `openai/gpt-6.1-sol` | `xhigh` |
+| 代码架构、公共接口、文档提纲、多文件改动 | `planner` | `openai/gpt-6.2-astra` | `xhigh` |
 | 外部信息，如: 版本、库用法、报错含义 | `researcher` | `deepseek/deepseek-flash` | `high` |
 | 对已有方案编写代码、编写测试用例 | `implementer` | `openai/gpt-6.1-sol` | `xhigh` |
 | 出现 bug，需要调试查找原因 | `debugger` | `openai/gpt-6.1-sol` | `xhigh` |
