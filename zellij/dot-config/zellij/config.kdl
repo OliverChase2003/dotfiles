@@ -142,6 +142,9 @@ keybinds clear-defaults=true {
 		// mode 
 		bind "esc" { SwitchToMode "normal"; }
 		bind "ctrl c" { SwitchToMode "normal"; }
+		// move
+		bind "[" { MoveTab "left"; }
+		bind "]" { MoveTab "right"; }
 	}
 	pane {
 		bind "r" { SwitchToMode "renamepane"; TabNameInput 0; }
