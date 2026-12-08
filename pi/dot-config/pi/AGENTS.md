@@ -1,6 +1,6 @@
 # AGENTS.md
 
-## 通用
+## 通用规则
 
 > **本节适用于所有会话。** 包括主代理和子代理
 
@@ -23,7 +23,7 @@
 
 ### 测试
 
-1. 默认在 `/tmp/{project_name}` 下进行测试，禁止把文件散落在 `/tmp`
+1. 默认在 `/tmp/{project_name}` 下进行测试，禁止把文件散落在 `/tmp` 下
 2. 如果需要 ssh 进入一台及其进行测试，务必保护原有的测试环境，测试完成后恢复
 3. 除非用户要求，不主动执行测试问题的修复。
 
@@ -67,7 +67,8 @@
 **模型/思考组合梯队**: 
 1. T0: `openai/gpt-6.1-astra + xhigh` `gemini`
 2. T1: `openai/gpt-6.1-sol + xhigh`
-3. T2
+3. T2: 暂未定义
+4. T3: `deepseek/deepseek-flash + max`
 
 
 | 条件 | subagent | 模型 | 思考 |
