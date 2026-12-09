@@ -115,7 +115,6 @@ flowchart LR
     C -->|修改计划| P
     T -->|测试不过| D
     D -->|调试信息| C
-
 ```
 
 2. 调试/修复 bug: 
@@ -175,3 +174,7 @@ flowchart LR
 > 对于链路 `explorer` -> `planner` -> `implementer` 中的 `planner`
 > 你需要根据 `explorer` 的输出和 `planner` 的输入要求，整合输入
 > 根据 `implementer` 的输入要求，向 `planner` 说明输出要求
+
+## 工作流
+
+用户级别的工作流文件夹在 `{agent_config_dir}/workflow`，在扫描项目时判断是否启用其中的一个。
