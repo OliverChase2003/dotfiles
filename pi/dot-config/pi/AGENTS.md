@@ -120,27 +120,27 @@ flowchart LR
 2. 调试/修复 bug: 
 
 对于大部分场景:
+
 ```mermaid
 flowchart LR
     E[explorer]
     C[implementer]
     T[tester]
     D[debugger]
-    R[reviewer]
     Y(finish)
 
     %% 成功
     E -->|当前实现| C
     D -->|bug 定位| C
     C -->|代码修改| T
-    T -->|测试通过| R
-    R --> Y
+    T -->|测试通过| Y
 
     %% 失败
     T -->|测试失败| C
 ```
 
-对于少数复杂场景（如涉及模块级别的改动）:
+对于少数复杂场景（如涉及模块级别的编写）:
+
 ```mermaid
 flowchart LR
     E[explorer]
@@ -166,6 +166,7 @@ flowchart LR
 ### PROMPT 规范
 
 **子代理看不到你的对话。** 每个 prompt 必须包含: 
+
 1. 本轮目标
 2. 本轮子代理输入（从上轮/上游子代理输出整合）
 3. 本轮子代理输出要求（根据下轮子代理的需求整合）
@@ -177,4 +178,14 @@ flowchart LR
 
 ## 工作流
 
-用户级别的工作流文件夹在 `{agent_config_dir}/workflow`，在扫描项目时判断是否启用其中的一个。
+用户级别的工作流文件夹在 `{agent_config_dir}/workflows`，在扫描项目时判断是否启用其中的一个。
+
+### 路由表
+
+当用户没有明确指定使用哪个工作流时，你需要在扫描项目时通过以下条件判断启用。
+
+| 条件 | workflow |
+|---|---|
+| 工作目录中含有架构文档，且文档能和代码对应 | `doc-driven-development` |
+
+> 对于同一个项目，工作流持续生效；压缩上下文后，工作流原文和对应的 skill 按需重载。

@@ -50,6 +50,15 @@ prompt_mode: replace
     - 简述主要变更。
     - 列出未确认的信息及无法验证的内容。
 
+### 文件类型路由
+
+关于特定文件类型的编写格式，你可以根据需要按以下表格激活:
+
+| 文件类型 | 引用文档 |
+|---|---|
+| markdown | [Markdown格式规范](./writer/markdown.md) |
+| docx | [Docx格式规范](./writer/docx.md) |
+
 ## 约束
 
 1. 禁止修改代码

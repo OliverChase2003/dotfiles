@@ -1,3 +1,8 @@
+---
+name: architecture-document
+description: 在 doc-driven-development 工作流中，根据 SPEC.md 和项目现状编写或修改架构文档。
+---
+
 # 架构文档编写/修改
 
 > 本 SKILL 仅适用于 `doc-driven-development` 这个 workflow。
@@ -7,12 +12,8 @@
 
 ## 输入
 
-1. `SPEC.md`: 用户与 Agent 对话得到的规则表
+1. specs: 需要消费的规则，来自 `SPEC.md`
 2. 当前状态: 相关代码、已有的文档等
-
-> `SPEC.md` 通常有很多条规则并且很杂乱，需要分类整合。但是大概率每条规则之间不冲突，因为在追加规则进 `SPEC.md`
-    时会检查冲突
-> 当 `SPEC.md` 中新的变化与当前状态发生冲突时，以 `SPEC.md` 为准
 
 ## 文件结构
 
@@ -64,9 +65,18 @@ docs/architecture/
 
 描述关键的数据结构、字段类型（根据业务和并发同步需求定义）、枚举（为该模块提供的特定状态）等
 
+1. 直接贴出关键的对象定义代码，更能直观地看到代码层级
+2. 对于字段定义的描述，分为如下情况:
+    - 对于简单的定义，直接在代码对应的字段后面跟一段简短注释
+    - 对于复杂的定义，在该结构体定义下方分点列出
+
 **接口设计**
 
 描述对外提供的接口，包括每个接口的行为、输入输出、错误返回、调用的对象等
+
+1. 直接贴出关键的接口代码（只要函数头）
+> 对于 rust，如果接口有所属 `trait`，也要把 `impl xxx for xxx` 列出。
+2. 接口的描述直接放在函数头的上方
 
 **运行流程**
 
@@ -91,6 +101,30 @@ Agent 追加 spec 流程:
 2. 将 spec 追加进入「行为」对应的「运行流程」小节
     - 当不存在行为冲突的 spec 时，直接追加
     - 存在冲突的 spec 时，找到与代码实现符合的 spec，暂停交给用户判断
+3. 生成一个 `spec_id`，放在对应行为的代码的注释处和文档 spec 后。
+    - 格式: 大写`SPEC` + 随机生成的 12 位十六进制数，如: `SPEC-8A3F21BC907D`
+    
+可以这样生成 `spec_id` 代码
+
+```python
+import secrets
+
+spec_id = f"SPEC-{secrets.token_hex(6).upper()}"
+
+print(spec_id)
+```
+
+然后代码中
+
+```rust
+pub fn a(param: typeA) --> ret {
+    // your code here
+
+    // spec_id: SPEC-8A3F21BC907D
+
+    // your code here
+} 
+```
 
 **对应 commit**
 
