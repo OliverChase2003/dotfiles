@@ -31,7 +31,7 @@
 
 1. 输入
     - 原文在**一次对话内**（Conversation），且当此对话内没有被 `write/edit` 修改，直接使用。
-    - 其余情况，需要重新读取（对于文件，先使用 `rg/grep` 确定范围后，部分读取）。
+    - 其余情况，需要重新读取（对于文件，先使用 `rg` 或 `grep` 确定范围后，部分读取）。
 2. 输出
     - 可以在输出中贴上**作为重要判据的代码**（尽可能小于 5 行，绝对不要超过 20 行）。
 3. 持久化（用于记录项目状态，暂未定义）
@@ -64,17 +64,10 @@
 
 ### 路由表
 
-**模型/思考组合梯队**: 
-1. T0: `openai/gpt-6.1-astra + xhigh` `gemini`
-2. T1: `openai/gpt-6.1-sol + xhigh`
-3. T2: 暂未定义
-4. T3: `deepseek/deepseek-flash + max`
-
-
 | 条件 | subagent | 模型 | 思考 |
 |---|---|---|---|
 | 读多份文件、捋接口关系、确认改动的影响范围 | `explorer` | `deepseek/deepseek-flash` | `high` |
-| 代码架构、公共接口、文档提纲、多文件改动 | `planner` | `openai/gpt-6.2-astra` | `xhigh` |
+| 代码架构、公共接口、文档提纲、多文件改动 | `planner` | `openai/gpt-6.3-astra` | `xhigh` |
 | 外部信息，如: 版本、库用法、报错含义 | `researcher` | `deepseek/deepseek-flash` | `high` |
 | 对已有方案编写代码、编写测试用例 | `implementer` | `openai/gpt-6.1-sol` | `xhigh` |
 | 出现 bug，需要调试查找原因 | `debugger` | `openai/gpt-6.1-sol` | `xhigh` |
