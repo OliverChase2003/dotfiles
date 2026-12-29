@@ -4,9 +4,7 @@
   "packages": [
     "npm:@gotgenes/pi-subagents",
     "npm:@gotgenes/pi-permission-system",
-    "npm:pi-web-access",
-    "npm:pi-vim",
-    "npm:pi-btw"
+    "npm:pi-web-access"
   ],
   "enableSkillCommands": false,
   "hideThinkingBlock": true,

@@ -40,11 +40,9 @@ local function vimpack_setup()
 	require("plugins.fmt")
 	require("plugins.key")
 	-- md
-	require("plugins.markdown")
+	require("plugins.md")
 	-- csv
 	require("plugins.csv")
-	-- pi
-	require("plugins.pi")
 end
 
 if vim.fn.has("nvim-0.12") == 1 then
